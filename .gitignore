@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.DS_Store
+
+# Local runtime data
+pse.db
+pse.log
+
+# Archives and local exports
+*.zip
+
+# Local knowledge management
+obsidian-vault-files/
+vault/
