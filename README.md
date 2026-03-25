@@ -4,7 +4,7 @@ Polymarket Signal Engine (PSE) is a Python-based research system for tracking Po
 
 PSE is not an automated betting bot. It is a market intelligence, paper-trading, and manual decision-support engine.
 
-## What It Does
+## Highlights
 - tracks notable Polymarket traders
 - ingests public trade activity
 - reconstructs positions from trade streams
@@ -17,6 +17,23 @@ PSE is not an automated betting bot. It is a market intelligence, paper-trading,
 - computes forward markouts at `15m`, `1h`, and `6h`
 - scores recent signals with transparent rules-based scoring
 - compares categories and sports subcategories to identify the strongest current research wedge
+
+## Product Surface
+PSE currently ships with two interfaces:
+
+- `python3 main.py` for the live terminal dashboard
+- `streamlit run streamlit_app.py` for a browser-based signal tracker dashboard
+
+The dashboards surface:
+- tracked traders
+- recent signals
+- forward markout summaries
+- signal scores
+- category diagnostics
+- current active winner
+- sports diagnostics and sports scores
+- paper portfolio status
+- manual trade experiment tracking
 
 ## Current Project Goal
 The active goal is to determine which category is the best first specialization target by comparing:
@@ -83,29 +100,17 @@ Run the live research engine:
 python3 main.py
 ```
 
-The dashboard will render:
-- tracked traders
-- recent signals
-- markout summaries
-- category diagnostics
-- current active winner
-- sports diagnostics and sports scores
-- simulated portfolio
-
 Run the browser dashboard:
 
 ```bash
 streamlit run streamlit_app.py
 ```
 
-The Streamlit app provides:
-- overview metrics
-- current active winner
-- recent signals
-- signal scores
-- category diagnostics
-- sports diagnostics
-- manual trade tracking
+## Why This Repo Is Interesting
+- It turns noisy public market activity into a structured signal research pipeline.
+- It combines ingestion, signal detection, outcome measurement, scoring, and dashboarding in one Python project.
+- It shows category-aware thinking instead of treating all prediction markets as the same market.
+- It is a credible example of backend analytics work paired with a usable product surface.
 
 ## Manual Trade Logging
 PSE includes an isolated manual trade experiment module:
@@ -113,13 +118,6 @@ PSE includes an isolated manual trade experiment module:
 - `analytics/manual_trades.py`
 
 This is for logging tiny operator-run manual bets alongside system context. It is not connected to live execution.
-
-## Tonight's Finish Line
-The current end-of-night finish line is:
-- the repo clearly explains what PSE is
-- the dashboard identifies the current active winner
-- the dashboard identifies the strongest current Sports wedge
-- the project is ready to initialize and push to GitHub
 
 ## Next Step
 The next high-leverage step is to keep refining category and subtype evidence until one category-signal-trader pattern is strong enough to justify a serious paper portfolio.
